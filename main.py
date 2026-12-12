@@ -572,4 +572,11 @@ def telegram_bot():
                                     save_db()
                                 threading.Thread(target=tarama_yap, args=(chat_id, benzersiz, "multi"), daemon=True).start()
                             else: send_message(chat_id, "❌ No valid accounts.")
-                            del multi_bekleyen
+                            del multi_bekleyen[chat_id]
+                        else: send_message(chat_id, "❌ Start Multi Scan first.")
+        except Exception as e:
+            print(f"[LOOP] {e}", flush=True)
+            time.sleep(5)
+
+if __name__ == "__main__":
+    telegram_bot()
